@@ -1,0 +1,45 @@
+# ── Dependencias y compilados (se regeneran con composer install / npm ci / npm run build) ──
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+
+# ── Variables de entorno: NUNCA versionar credenciales reales (usar .env.example) ──
+.env
+.env.backup
+.env.production
+.env.*.local
+
+# ── Configuración de Docker con contraseñas (usar docker/proxysql/proxysql.cnf.example) ──
+/docker/proxysql/proxysql.cnf
+/proxysql.cnf
+
+# ── Bases de datos locales y respaldos generados ──
+/database/*.sqlite
+/database/*.sqlite-journal
+/database/backups/*
+!/database/backups/backup_demostracion.sql
+
+# ── Archivos de ejecución de Laravel ──
+/storage/*.key
+/storage/pail
+/.phpunit.cache
+.phpunit.result.cache
+npm-debug.log
+yarn-error.log
+
+# ── Configuración local de editores y herramientas ──
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+/.claude
+/.impeccable
+.phpactor.json
+Homestead.json
+Homestead.yaml
+/auth.json
+Thumbs.db
+.DS_Store
