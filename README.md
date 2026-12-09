@@ -208,8 +208,3 @@ Lista completa: [`docs/INSTALLATION.md` § 10](docs/INSTALLATION.md#10-solución
 ## Autores
 
 Proyecto de **Ingeniería Web**, Corporación Unificada Nacional de Educación Superior (CUN), 2026.
-
-- Jorge Jaird Pineda Care
-- Brandon Estiven Rodríguez Rodríguez
-- Brayan Estiven Vidales Montoya
-- Carlos Sneider Gil Copete
