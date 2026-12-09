@@ -1,0 +1,40 @@
+# ProxySQL — plantilla de configuración (SIN contraseñas reales).
+#
+# Uso:
+#   1. Copiar este archivo como docker/proxysql/proxysql.cnf (ese archivo está en .gitignore).
+#   2. Reemplazar cada CAMBIAR_... por los valores del .env:
+#        - CAMBIAR_DB_PASSWORD       = DB_PASSWORD del .env (contraseña de root de MySQL)
+#        - CAMBIAR_APP_DB_PASSWORD   = contraseña del usuario de aplicación app_backend (Eje 2)
+#        - CAMBIAR_PROXYSQL_ADMIN    = credencial de la interfaz de administración (puerto 6032)
+#   ProxySQL no lee variables de entorno en este archivo: los valores se escriben a mano.
+#
+# Ver docs/CAMBIOS_DOCKER_CREDENCIALES.md para el detalle completo.
+
+admin_variables=
+{
+    admin_credentials="admin:CAMBIAR_PROXYSQL_ADMIN"
+    mysql_ifaces="0.0.0.0:6032"
+}
+
+mysql_variables=
+{
+    threads=4
+    max_connections=2048
+    default_query_delay=0
+    default_query_timeout=86400000
+    have_compress=true
+    poll_timeout=2000
+    interfaces="0.0.0.0:6033"
+}
+
+mysql_servers =
+(
+    { hostgroup_id=0, hostname="finconnect_db_master", port=3306 },
+    { hostgroup_id=1, hostname="finconnect_db_slave", port=3306 }
+)
+
+mysql_users:
+(
+    { username = "root", password = "CAMBIAR_DB_PASSWORD", default_hostgroup = 0, active = 1 },
+    { username = "app_backend", password = "CAMBIAR_APP_DB_PASSWORD", default_hostgroup = 0, active = 1 }
+)

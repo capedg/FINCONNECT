@@ -1,0 +1,65 @@
+version: '3.8'
+
+# Infraestructura de base de datos de Fincconect: MySQL maestro + réplica detrás de ProxySQL.
+# Las contraseñas NO se escriben aquí: Docker Compose las toma del archivo .env de la raíz
+# (DB_PASSWORD, DB_DATABASE, DB_MASTER_PORT). Ver docs/CAMBIOS_DOCKER_CREDENCIALES.md.
+
+services:
+  # 1. Nodo Maestro (escrituras)
+  finconnect_db_master:
+    image: mysql:8.0
+    container_name: finconnect_db_master
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+      MYSQL_DATABASE: ${DB_DATABASE:-finconnect}
+    command: >
+      --server-id=1
+      --log-bin=mysql-bin
+      --binlog-format=ROW
+      --innodb-buffer-pool-size=1G
+      --innodb-flush-log-at-trx-commit=2
+    ports:
+      # Si XAMPP ya usa el 3306, definir DB_MASTER_PORT=3307 en el .env
+      - "${DB_MASTER_PORT:-3306}:3306"
+    volumes:
+      - mysql_master_data:/var/lib/mysql
+    networks:
+      - finconnect_network
+
+  # 2. Nodo Esclavo (lecturas y replicación)
+  finconnect_db_slave:
+    image: mysql:8.0
+    container_name: finconnect_db_slave
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+    command: --server-id=2 --relay-log=mysql-relay-bin --read-only=1
+    depends_on:
+      - finconnect_db_master
+    volumes:
+      - mysql_slave_data:/var/lib/mysql
+    networks:
+      - finconnect_network
+
+  # 3. ProxySQL (balanceador e intermediario)
+  finconnect_proxysql:
+    image: proxysql/proxysql:latest
+    container_name: finconnect_proxysql
+    restart: always
+    ports:
+      - "6033:6033" # Puerto al que se conecta Laravel
+      - "6032:6032" # Puerto de administración de ProxySQL
+    depends_on:
+      - finconnect_db_master
+      - finconnect_db_slave
+    networks:
+      - finconnect_network
+
+networks:
+  finconnect_network:
+    driver: bridge
+
+volumes:
+  mysql_master_data:
+  mysql_slave_data:
