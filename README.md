@@ -8,6 +8,10 @@
 </p>
 
 <p align="center">
+  <strong>🌐 Acceso en vivo:</strong> <a href="https://consultoria-final.onrender.com">https://consultoria-final.onrender.com</a>
+</p>
+
+<p align="center">
   <img alt="Laravel 12" src="https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white">
   <img alt="PHP 8.2" src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white">
   <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black">
@@ -203,5 +207,15 @@ Lista completa: [`docs/INSTALLATION.md` § 10](docs/INSTALLATION.md#10-solución
 |---|---|
 | ✅ Implementado | Multi-tenancy, roles, reservas sin duplicidad, disponibilidad, notificaciones de confirmación y recordatorio, auditoría, aprobación de prestadores, directorio de clientes, seguridad |
 | 🟡 Parcial | Faltan correos de cancelación y reprogramación · pruebas sin ejecutar aún en el MySQL 8 de Docker |
-| ⏳ Pendiente | Notificaciones por SMS · pasarela de pagos · despliegue en la nube · pruebas de aceptación con usuarios. |
+| ⏳ Pendiente | Notificaciones por SMS · pasarela de pagos · despliegue en la nube · pruebas de aceptación con usuarios |
+
+## Autores
+
+Proyecto de **Ingeniería Web**, Corporación Unificada Nacional de Educación Superior (CUN), 2026.
+
+- Jorge Jaird Pineda Care
+- Brandon Estiven Rodríguez Rodríguez
+- Brayan Estiven Vidales Montoya
+- Carlos Sneider Gil Copete
+
 
