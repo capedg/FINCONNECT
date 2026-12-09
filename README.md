@@ -203,8 +203,5 @@ Lista completa: [`docs/INSTALLATION.md` § 10](docs/INSTALLATION.md#10-solución
 |---|---|
 | ✅ Implementado | Multi-tenancy, roles, reservas sin duplicidad, disponibilidad, notificaciones de confirmación y recordatorio, auditoría, aprobación de prestadores, directorio de clientes, seguridad |
 | 🟡 Parcial | Faltan correos de cancelación y reprogramación · pruebas sin ejecutar aún en el MySQL 8 de Docker |
-| ⏳ Pendiente | Notificaciones por SMS · pasarela de pagos · despliegue en la nube · pruebas de aceptación con usuarios |
+| ⏳ Pendiente | Notificaciones por SMS · pasarela de pagos · despliegue en la nube · pruebas de aceptación con usuarios. |
 
-## Autores
-
-Proyecto de **Ingeniería Web**, Corporación Unificada Nacional de Educación Superior (CUN), 2026.
